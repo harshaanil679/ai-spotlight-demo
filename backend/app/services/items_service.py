@@ -13,8 +13,10 @@ def get_items():
 
 def create_item(name: str, price: float):
     global _next_id
-    # TODO: fix this
-    # Bug: blank names and non-positive prices are accepted without validation
+    if not name.strip():
+        raise ValueError("name must not be blank")
+    if price <= 0:
+        raise ValueError("price must be positive")
     item = {"id": _next_id, "name": name, "price": price}
     _store.append(item)
     _next_id += 1
