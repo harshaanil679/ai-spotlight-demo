@@ -19,7 +19,10 @@ def list_items():
 
 @router.post("/items", status_code=201)
 def add_item(item: ItemIn):
-    return create_item(item.name, item.price)
+    try:
+        return create_item(item.name, item.price)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
 
 
 @router.get("/files/{path:path}", response_class=PlainTextResponse)
