@@ -1,0 +1,3 @@
+Hello from storage.
+This is a sample file served by the /files endpoint.
+Line three of the sample file.
